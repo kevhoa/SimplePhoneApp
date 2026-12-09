@@ -1,0 +1,214 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:gravity="bottom"
+    android:orientation="vertical"
+    android:padding="16dp">
+
+    <TextView
+        android:id="@+id/display"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="16dp"
+        android:ellipsize="start"
+        android:gravity="center"
+        android:maxLines="1"
+        android:minHeight="56dp"
+        android:textSize="34sp" />
+
+    <GridLayout
+        android:id="@+id/keypad"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:columnCount="3">
+
+        <Button
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="76dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="5dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:tag="1"
+            android:text="1"
+            android:textAllCaps="false"
+            android:textSize="22sp" />
+        <Button
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="76dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="5dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:tag="2"
+            android:text="2&#10;ABC"
+            android:textAllCaps="false"
+            android:textSize="22sp" />
+        <Button
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="76dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="5dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:tag="3"
+            android:text="3&#10;DEF"
+            android:textAllCaps="false"
+            android:textSize="22sp" />
+        <Button
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="76dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="5dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:tag="4"
+            android:text="4&#10;GHI"
+            android:textAllCaps="false"
+            android:textSize="22sp" />
+        <Button
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="76dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="5dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:tag="5"
+            android:text="5&#10;JKL"
+            android:textAllCaps="false"
+            android:textSize="22sp" />
+        <Button
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="76dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="5dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:tag="6"
+            android:text="6&#10;MNO"
+            android:textAllCaps="false"
+            android:textSize="22sp" />
+        <Button
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="76dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="5dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:tag="7"
+            android:text="7&#10;PQRS"
+            android:textAllCaps="false"
+            android:textSize="22sp" />
+        <Button
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="76dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="5dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:tag="8"
+            android:text="8&#10;TUV"
+            android:textAllCaps="false"
+            android:textSize="22sp" />
+        <Button
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="76dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="5dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:tag="9"
+            android:text="9&#10;WXYZ"
+            android:textAllCaps="false"
+            android:textSize="22sp" />
+        <Button
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="76dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="5dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:tag="*"
+            android:text="*"
+            android:textAllCaps="false"
+            android:textSize="22sp" />
+        <Button
+            android:id="@+id/key0"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="76dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="5dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:tag="0"
+            android:text="0&#10;+"
+            android:textAllCaps="false"
+            android:textSize="22sp" />
+        <Button
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="0dp"
+            android:layout_height="76dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="5dp"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:tag="#"
+            android:text="#"
+            android:textAllCaps="false"
+            android:textSize="22sp" />
+    </GridLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <com.google.android.material.floatingactionbutton.FloatingActionButton
+            android:id="@+id/call_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:contentDescription="@string/call"
+            app:backgroundTint="@color/call_green"
+            app:fabCustomSize="72dp"
+            app:maxImageSize="32dp"
+            app:srcCompat="@drawable/ic_call"
+            app:tint="@android:color/white" />
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1">
+
+            <ImageButton
+                android:id="@+id/backspace"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_gravity="center"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/delete"
+                android:src="@drawable/ic_backspace"
+                android:visibility="invisible"
+                app:tint="?attr/colorOnSurface" />
+        </FrameLayout>
+    </LinearLayout>
+</LinearLayout>
