@@ -1,5 +1,6 @@
 package com.example.basicphone;
 
+import android.app.KeyguardManager;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -47,6 +48,11 @@ public class InCallActivity extends AppCompatActivity implements CallManager.Lis
         setShowWhenLocked(true);
         setTurnScreenOn(true);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+        // Swipe-only lock screens are dismissed; PIN/pattern locks stay, the call screen still shows over them.
+        KeyguardManager keyguard = getSystemService(KeyguardManager.class);
+        if (keyguard != null && keyguard.isKeyguardLocked() && !keyguard.isKeyguardSecure()) {
+            keyguard.requestDismissKeyguard(this, null);
+        }
 
         binding = ActivityInCallBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());

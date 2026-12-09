@@ -63,12 +63,11 @@ public class CallService extends InCallService implements CallManager.Listener {
         super.onCallAdded(call);
         CallManager.add(call); // also posts the notification
 
-        boolean ringing = call.getState() == Call.STATE_RINGING;
-        if (!ringing || showDirectly()) {
-            // Outgoing call, or incoming call while the phone is in use: take over the screen now.
-            launchCallScreen();
-        }
-        // Incoming call while locked: the notification's full-screen intent does it.
+        // Open the call screen right away in every case (in use, locked, screen off).
+        // InCallActivity has showWhenLocked/turnScreenOn, so it appears over the lock screen.
+        // While locked the notification's full-screen intent is a second, redundant way in
+        // (the activity is singleInstance, so it never opens twice).
+        launchCallScreen();
     }
 
     @Override

@@ -50,6 +50,7 @@
     <string name="channel_ongoing">Ongoing calls</string>
 
     <string name="overlay_banner_text">Allow BasicPhone to display over other apps, so the ringing screen can appear on top of whatever you are doing.</string>
+    <string name="fullscreen_banner_text">Allow BasicPhone to show full-screen notifications, so incoming calls appear on the lock screen.</string>
     <string name="allow">Allow</string>
     <string name="channel_incoming_quiet">Incoming calls (while using the phone)</string>
 </resources>

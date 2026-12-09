@@ -1,6 +1,7 @@
 package com.example.basicphone;
 
 import android.Manifest;
+import android.app.NotificationManager;
 import android.app.role.RoleManager;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -75,8 +76,10 @@ public class MainActivity extends AppCompatActivity {
         binding.setDefault.setOnClickListener(v -> {
             if (!isDefaultDialer()) {
                 requestDefaultDialer();
-            } else {
+            } else if (!Settings.canDrawOverlays(this)) {
                 requestOverlayPermission();
+            } else {
+                requestFullScreenIntentPermission();
             }
         });
 
@@ -143,9 +146,26 @@ public class MainActivity extends AppCompatActivity {
             binding.bannerText.setText(R.string.overlay_banner_text);
             binding.setDefault.setText(R.string.allow);
             binding.defaultBanner.setVisibility(View.VISIBLE);
+        } else if (!canUseFullScreenIntent()) {
+            binding.bannerText.setText(R.string.fullscreen_banner_text);
+            binding.setDefault.setText(R.string.allow);
+            binding.defaultBanner.setVisibility(View.VISIBLE);
         } else {
             binding.defaultBanner.setVisibility(View.GONE);
         }
+    }
+
+    /** Android 14+ can revoke full-screen intents; without it the ringing screen won't show on the lock screen. */
+    private boolean canUseFullScreenIntent() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return true;
+        NotificationManager nm = getSystemService(NotificationManager.class);
+        return nm == null || nm.canUseFullScreenIntent();
+    }
+
+    private void requestFullScreenIntentPermission() {
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return;
+        startActivity(new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,
+                Uri.fromParts("package", getPackageName(), null)));
     }
 
     /** Opens the "Display over other apps" settings page for this app. */
