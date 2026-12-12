@@ -54,6 +54,9 @@ public class DialerFragment extends Fragment {
             if (prefill != null) number.append(prefill);
         }
 
+        binding.backButton.setOnClickListener(v ->
+                requireActivity().getOnBackPressedDispatcher().onBackPressed());
+
         for (int i = 0; i < binding.keypad.getChildCount(); i++) {
             binding.keypad.getChildAt(i).setOnClickListener(v -> append((String) v.getTag()));
         }

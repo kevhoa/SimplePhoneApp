@@ -74,6 +74,20 @@ final class CallManager {
         notifyChanged();
     }
 
+    /** True if this call is one we are tracking (i.e. not one we turned away). */
+    static boolean contains(Call call) {
+        return calls.contains(call);
+    }
+
+    /** True if there is already a call that has not ended yet. */
+    static boolean hasLiveCall() {
+        for (Call c : calls) {
+            int state = c.getState();
+            if (state != Call.STATE_DISCONNECTED && state != Call.STATE_DISCONNECTING) return true;
+        }
+        return false;
+    }
+
     /** The call to show: a ringing one first, otherwise the oldest. Null when there are no calls. */
     static Call primary() {
         for (Call c : calls) {

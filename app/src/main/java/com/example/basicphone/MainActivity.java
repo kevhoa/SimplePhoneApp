@@ -1,7 +1,6 @@
 package com.example.basicphone;
 
 import android.Manifest;
-import android.app.NotificationManager;
 import android.app.role.RoleManager;
 import android.content.ActivityNotFoundException;
 import android.content.Intent;
@@ -18,11 +17,12 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentManager;
 
 import com.example.basicphone.databinding.ActivityMainBinding;
 
 /**
- * Hosts the Dialer / Recents / Contacts tabs, asks to become the default phone app
+ * Hosts the home screen (quick-dial buttons) and the Dialer / Contacts screens, asks to become the default phone app
  * (needed to receive calls), and owns the "place a call" logic for every screen.
  */
 public class MainActivity extends AppCompatActivity {
@@ -59,32 +59,20 @@ public class MainActivity extends AppCompatActivity {
         binding = ActivityMainBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
 
-        binding.bottomNav.setOnItemSelectedListener(item -> {
-            int id = item.getItemId();
-            Fragment fragment;
-            if (id == R.id.nav_dialer) {
-                fragment = DialerFragment.newInstance(null);
-            } else if (id == R.id.nav_recents) {
-                fragment = new RecentsFragment();
-            } else {
-                fragment = new ContactsFragment();
-            }
-            show(fragment);
-            return true;
-        });
-
         binding.setDefault.setOnClickListener(v -> {
             if (!isDefaultDialer()) {
                 requestDefaultDialer();
-            } else if (!Settings.canDrawOverlays(this)) {
-                requestOverlayPermission();
             } else {
-                requestFullScreenIntentPermission();
+                requestOverlayPermission();
             }
         });
 
         if (savedInstanceState == null) {
-            showDialer(numberFrom(getIntent()));
+            getSupportFragmentManager().beginTransaction()
+                    .replace(R.id.fragment_container, new HomeFragment())
+                    .commit();
+            String number = numberFrom(getIntent());
+            if (number != null) openDialer(number);
         }
     }
 
@@ -92,8 +80,13 @@ public class MainActivity extends AppCompatActivity {
     protected void onNewIntent(Intent intent) {
         super.onNewIntent(intent);
         setIntent(intent);
+
         String number = numberFrom(intent);
-        if (number != null) showDialer(number);
+        if (number != null) {
+            // Back to the home screen, then open the dialer with the number filled in.
+            getSupportFragmentManager().popBackStack(null, FragmentManager.POP_BACK_STACK_INCLUSIVE);
+            openDialer(number);
+        }
     }
 
     @Override
@@ -105,16 +98,21 @@ public class MainActivity extends AppCompatActivity {
 
     // ---- navigation ---------------------------------------------------------
 
-    private void show(Fragment fragment) {
-        getSupportFragmentManager().beginTransaction()
-                .replace(R.id.fragment_container, fragment)
-                .commit();
+    /** Opens the dialer on top of the home screen; Back returns to it. Optionally pre-filled. */
+    public void openDialer(String number) {
+        push(DialerFragment.newInstance(number));
     }
 
-    /** Opens the Dialer tab, optionally pre-filled (e.g. when the user taps a phone number elsewhere). */
-    private void showDialer(String number) {
-        binding.bottomNav.getMenu().findItem(R.id.nav_dialer).setChecked(true);
-        show(DialerFragment.newInstance(number));
+    /** Opens the contacts list on top of the home screen; Back returns to it. */
+    public void openContacts() {
+        push(new ContactsFragment());
+    }
+
+    private void push(Fragment fragment) {
+        getSupportFragmentManager().beginTransaction()
+                .replace(R.id.fragment_container, fragment)
+                .addToBackStack(null)
+                .commit();
     }
 
     /** Extracts the number from a dial / tel: link intent, or null. */
@@ -146,26 +144,9 @@ public class MainActivity extends AppCompatActivity {
             binding.bannerText.setText(R.string.overlay_banner_text);
             binding.setDefault.setText(R.string.allow);
             binding.defaultBanner.setVisibility(View.VISIBLE);
-        } else if (!canUseFullScreenIntent()) {
-            binding.bannerText.setText(R.string.fullscreen_banner_text);
-            binding.setDefault.setText(R.string.allow);
-            binding.defaultBanner.setVisibility(View.VISIBLE);
         } else {
             binding.defaultBanner.setVisibility(View.GONE);
         }
-    }
-
-    /** Android 14+ can revoke full-screen intents; without it the ringing screen won't show on the lock screen. */
-    private boolean canUseFullScreenIntent() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return true;
-        NotificationManager nm = getSystemService(NotificationManager.class);
-        return nm == null || nm.canUseFullScreenIntent();
-    }
-
-    private void requestFullScreenIntentPermission() {
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.UPSIDE_DOWN_CAKE) return;
-        startActivity(new Intent(Settings.ACTION_MANAGE_APP_USE_FULL_SCREEN_INTENT,
-                Uri.fromParts("package", getPackageName(), null)));
     }
 
     /** Opens the "Display over other apps" settings page for this app. */

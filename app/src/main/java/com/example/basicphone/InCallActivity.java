@@ -1,6 +1,5 @@
 package com.example.basicphone;
 
-import android.app.KeyguardManager;
 import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
@@ -48,11 +47,6 @@ public class InCallActivity extends AppCompatActivity implements CallManager.Lis
         setShowWhenLocked(true);
         setTurnScreenOn(true);
         getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
-        // Swipe-only lock screens are dismissed; PIN/pattern locks stay, the call screen still shows over them.
-        KeyguardManager keyguard = getSystemService(KeyguardManager.class);
-        if (keyguard != null && keyguard.isKeyguardLocked() && !keyguard.isKeyguardSecure()) {
-            keyguard.requestDismissKeyguard(this, null);
-        }
 
         binding = ActivityInCallBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
@@ -70,26 +64,26 @@ public class InCallActivity extends AppCompatActivity implements CallManager.Lis
             if (call != null) call.disconnect();
         });
 
-        binding.muteButton.setOnClickListener(v -> {
-            CallService service = CallManager.getService();
-            if (service == null) return;
-            CallAudioState audio = service.getCallAudioState();
-            if (audio != null) service.setMuted(!audio.isMuted());
-        });
-        binding.speakerButton.setOnClickListener(v -> {
-            CallService service = CallManager.getService();
-            if (service == null) return;
-            CallAudioState audio = service.getCallAudioState();
-            boolean onSpeaker = audio != null && audio.getRoute() == CallAudioState.ROUTE_SPEAKER;
-            service.setAudioRoute(onSpeaker
-                    ? CallAudioState.ROUTE_WIRED_OR_EARPIECE
-                    : CallAudioState.ROUTE_SPEAKER);
-        });
-        binding.holdButton.setOnClickListener(v -> {
-            Call call = CallManager.primary();
-            if (call == null) return;
-            if (call.getState() == Call.STATE_HOLDING) call.unhold(); else call.hold();
-        });
+//        binding.muteButton.setOnClickListener(v -> {
+//            CallService service = CallManager.getService();
+//            if (service == null) return;
+//            CallAudioState audio = service.getCallAudioState();
+//            if (audio != null) service.setMuted(!audio.isMuted());
+//        });
+//        binding.speakerButton.setOnClickListener(v -> {
+//            CallService service = CallManager.getService();
+//            if (service == null) return;
+//            CallAudioState audio = service.getCallAudioState();
+//            boolean onSpeaker = audio != null && audio.getRoute() == CallAudioState.ROUTE_SPEAKER;
+//            service.setAudioRoute(onSpeaker
+//                    ? CallAudioState.ROUTE_WIRED_OR_EARPIECE
+//                    : CallAudioState.ROUTE_SPEAKER);
+//        });
+//        binding.holdButton.setOnClickListener(v -> {
+//            Call call = CallManager.primary();
+//            if (call == null) return;
+//            if (call.getState() == Call.STATE_HOLDING) call.unhold(); else call.hold();
+//        });
 
         if (savedInstanceState == null) handleIntent(getIntent());
     }
@@ -173,23 +167,23 @@ public class InCallActivity extends AppCompatActivity implements CallManager.Lis
                 break;
         }
 
-        binding.holdButton.setChecked(state == Call.STATE_HOLDING);
-        binding.holdButton.setEnabled(state == Call.STATE_HOLDING
-                || call.getDetails().can(Call.Details.CAPABILITY_HOLD));
+//        binding.holdButton.setChecked(state == Call.STATE_HOLDING);
+//        binding.holdButton.setEnabled(state == Call.STATE_HOLDING
+//                || call.getDetails().can(Call.Details.CAPABILITY_HOLD));
 
         CallService service = CallManager.getService();
         if (service != null) {
             CallAudioState audio = service.getCallAudioState();
-            if (audio != null) {
-                binding.muteButton.setChecked(audio.isMuted());
-                binding.speakerButton.setChecked(audio.getRoute() == CallAudioState.ROUTE_SPEAKER);
-            }
+//            if (audio != null) {
+//                binding.muteButton.setChecked(audio.isMuted());
+//                binding.speakerButton.setChecked(audio.getRoute() == CallAudioState.ROUTE_SPEAKER);
+//            }
         }
     }
 
     private void showEnded() {
         if (!hadCall) {          // opened with no call (e.g. an old notification): nothing to show
-            finish();
+            goHome();
             return;
         }
         binding.status.setText(R.string.call_ended);
@@ -198,8 +192,16 @@ public class InCallActivity extends AppCompatActivity implements CallManager.Lis
         binding.endButton.setVisibility(View.GONE);
         if (!finishScheduled) {
             finishScheduled = true;
-            handler.postDelayed(this::finish, 800);
+            handler.postDelayed(this::goHome, 800);
         }
+    }
+
+    /** The call is over: go to the phone's launcher (the Android home screen) and close this screen. */
+    private void goHome() {
+        startActivity(new Intent(Intent.ACTION_MAIN)
+                .addCategory(Intent.CATEGORY_HOME)
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        finish();
     }
 
     private static String initialOf(String name) {

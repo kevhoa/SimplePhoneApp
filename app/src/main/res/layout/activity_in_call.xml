@@ -55,50 +55,50 @@
         android:orientation="horizontal"
         android:visibility="gone">
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/mute_button"
-            style="@style/Widget.Material3.Button.OutlinedButton.Icon"
-            android:layout_width="0dp"
-            android:layout_height="88dp"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp"
-            android:layout_weight="1"
-            android:checkable="true"
-            android:text="@string/mute"
-            android:textAllCaps="false"
-            app:icon="@drawable/ic_mic_off"
-            app:iconGravity="top"
-            app:iconPadding="4dp" />
+<!--        <com.google.android.material.button.MaterialButton-->
+<!--            android:id="@+id/mute_button"-->
+<!--            style="@style/Widget.Material3.Button.OutlinedButton.Icon"-->
+<!--            android:layout_width="0dp"-->
+<!--            android:layout_height="88dp"-->
+<!--            android:layout_marginStart="4dp"-->
+<!--            android:layout_marginEnd="4dp"-->
+<!--            android:layout_weight="1"-->
+<!--            android:checkable="true"-->
+<!--            android:text="@string/mute"-->
+<!--            android:textAllCaps="false"-->
+<!--            app:icon="@drawable/ic_mic_off"-->
+<!--            app:iconGravity="top"-->
+<!--            app:iconPadding="4dp" />-->
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/speaker_button"
-            style="@style/Widget.Material3.Button.OutlinedButton.Icon"
-            android:layout_width="0dp"
-            android:layout_height="88dp"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp"
-            android:layout_weight="1"
-            android:checkable="true"
-            android:text="@string/speaker"
-            android:textAllCaps="false"
-            app:icon="@drawable/ic_volume_up"
-            app:iconGravity="top"
-            app:iconPadding="4dp" />
+<!--        <com.google.android.material.button.MaterialButton-->
+<!--            android:id="@+id/speaker_button"-->
+<!--            style="@style/Widget.Material3.Button.OutlinedButton.Icon"-->
+<!--            android:layout_width="0dp"-->
+<!--            android:layout_height="88dp"-->
+<!--            android:layout_marginStart="4dp"-->
+<!--            android:layout_marginEnd="4dp"-->
+<!--            android:layout_weight="1"-->
+<!--            android:checkable="true"-->
+<!--            android:text="@string/speaker"-->
+<!--            android:textAllCaps="false"-->
+<!--            app:icon="@drawable/ic_volume_up"-->
+<!--            app:iconGravity="top"-->
+<!--            app:iconPadding="4dp" />-->
 
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/hold_button"
-            style="@style/Widget.Material3.Button.OutlinedButton.Icon"
-            android:layout_width="0dp"
-            android:layout_height="88dp"
-            android:layout_marginStart="4dp"
-            android:layout_marginEnd="4dp"
-            android:layout_weight="1"
-            android:checkable="true"
-            android:text="@string/hold"
-            android:textAllCaps="false"
-            app:icon="@drawable/ic_pause"
-            app:iconGravity="top"
-            app:iconPadding="4dp" />
+<!--        <com.google.android.material.button.MaterialButton-->
+<!--            android:id="@+id/hold_button"-->
+<!--            style="@style/Widget.Material3.Button.OutlinedButton.Icon"-->
+<!--            android:layout_width="0dp"-->
+<!--            android:layout_height="88dp"-->
+<!--            android:layout_marginStart="4dp"-->
+<!--            android:layout_marginEnd="4dp"-->
+<!--            android:layout_weight="1"-->
+<!--            android:checkable="true"-->
+<!--            android:text="@string/hold"-->
+<!--            android:textAllCaps="false"-->
+<!--            app:icon="@drawable/ic_pause"-->
+<!--            app:iconGravity="top"-->
+<!--            app:iconPadding="4dp" />-->
     </LinearLayout>
 
     <FrameLayout

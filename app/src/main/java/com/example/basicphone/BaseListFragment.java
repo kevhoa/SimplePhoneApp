@@ -77,6 +77,11 @@ public abstract class BaseListFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        View.OnClickListener goBack = v ->
+                requireActivity().getOnBackPressedDispatcher().onBackPressed();
+        binding.backButton.setOnClickListener(goBack);
+        binding.retourButton.setOnClickListener(goBack);
+
         binding.list.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.list.setAdapter(adapter);
 
