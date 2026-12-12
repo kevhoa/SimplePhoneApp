@@ -64,26 +64,26 @@ public class InCallActivity extends AppCompatActivity implements CallManager.Lis
             if (call != null) call.disconnect();
         });
 
-//        binding.muteButton.setOnClickListener(v -> {
-//            CallService service = CallManager.getService();
-//            if (service == null) return;
-//            CallAudioState audio = service.getCallAudioState();
-//            if (audio != null) service.setMuted(!audio.isMuted());
-//        });
-//        binding.speakerButton.setOnClickListener(v -> {
-//            CallService service = CallManager.getService();
-//            if (service == null) return;
-//            CallAudioState audio = service.getCallAudioState();
-//            boolean onSpeaker = audio != null && audio.getRoute() == CallAudioState.ROUTE_SPEAKER;
-//            service.setAudioRoute(onSpeaker
-//                    ? CallAudioState.ROUTE_WIRED_OR_EARPIECE
-//                    : CallAudioState.ROUTE_SPEAKER);
-//        });
-//        binding.holdButton.setOnClickListener(v -> {
-//            Call call = CallManager.primary();
-//            if (call == null) return;
-//            if (call.getState() == Call.STATE_HOLDING) call.unhold(); else call.hold();
-//        });
+        binding.muteButton.setOnClickListener(v -> {
+            CallService service = CallManager.getService();
+            if (service == null) return;
+            CallAudioState audio = service.getCallAudioState();
+            if (audio != null) service.setMuted(!audio.isMuted());
+        });
+        binding.speakerButton.setOnClickListener(v -> {
+            CallService service = CallManager.getService();
+            if (service == null) return;
+            CallAudioState audio = service.getCallAudioState();
+            boolean onSpeaker = audio != null && audio.getRoute() == CallAudioState.ROUTE_SPEAKER;
+            service.setAudioRoute(onSpeaker
+                    ? CallAudioState.ROUTE_WIRED_OR_EARPIECE
+                    : CallAudioState.ROUTE_SPEAKER);
+        });
+        binding.holdButton.setOnClickListener(v -> {
+            Call call = CallManager.primary();
+            if (call == null) return;
+            if (call.getState() == Call.STATE_HOLDING) call.unhold(); else call.hold();
+        });
 
         if (savedInstanceState == null) handleIntent(getIntent());
     }
@@ -167,17 +167,17 @@ public class InCallActivity extends AppCompatActivity implements CallManager.Lis
                 break;
         }
 
-//        binding.holdButton.setChecked(state == Call.STATE_HOLDING);
-//        binding.holdButton.setEnabled(state == Call.STATE_HOLDING
-//                || call.getDetails().can(Call.Details.CAPABILITY_HOLD));
+        binding.holdButton.setChecked(state == Call.STATE_HOLDING);
+        binding.holdButton.setEnabled(state == Call.STATE_HOLDING
+                || call.getDetails().can(Call.Details.CAPABILITY_HOLD));
 
         CallService service = CallManager.getService();
         if (service != null) {
             CallAudioState audio = service.getCallAudioState();
-//            if (audio != null) {
-//                binding.muteButton.setChecked(audio.isMuted());
-//                binding.speakerButton.setChecked(audio.getRoute() == CallAudioState.ROUTE_SPEAKER);
-//            }
+            if (audio != null) {
+                binding.muteButton.setChecked(audio.isMuted());
+                binding.speakerButton.setChecked(audio.getRoute() == CallAudioState.ROUTE_SPEAKER);
+            }
         }
     }
 

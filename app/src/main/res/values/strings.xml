@@ -54,4 +54,6 @@
     <string name="channel_incoming_quiet">Incoming calls (while using the phone)</string>
     <string name="back">Back</string>
     <string name="retour">← Retour</string>
+    <string name="answer_big">RÉPONDRE</string>
+    <string name="decline_big">raccrocher</string>
 </resources>
